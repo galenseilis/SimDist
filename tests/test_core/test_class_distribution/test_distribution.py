@@ -151,6 +151,14 @@ def test_folded_cdf():
     assert exp.folded_cdf(2.0) == pytest.approx(np.exp(-2.0))
 
 
+def test_survival_function():
+    exp = dists.Exponential(1.0)
+    assert exp.sf(0.0) == pytest.approx(1.0)
+    assert exp.sf(2.0) == pytest.approx(np.exp(-2.0))
+    # The survival function and CDF are complementary.
+    assert exp.sf(0.5) == pytest.approx(1.0 - exp.cdf(0.5))
+
+
 def test_unimplemented_methods_raise():
     dist = Constant(1)
     for call in [
