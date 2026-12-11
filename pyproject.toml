@@ -3,7 +3,7 @@ name = "SimDist"
 version = "0.1.2"
 description = "Probability distributions for simulations in Python."
 authors = [
-    {name = "galenseilis", email = "galen.seilis@seilis.ca"},
+    {name = "galenseilis"},
 ]
 dependencies = [
     "numpy>=2.1.2",
