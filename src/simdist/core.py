@@ -68,6 +68,25 @@ class Distribution(ABC):
         dist = _dist_cast(other)
         return Transform((self, dist), operator.truediv)
 
+    def __radd__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.add)
+
+    def __rsub__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.sub)
+
+    def __rmul__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.mul)
+
+    def __rtruediv__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.truediv)
+
+    def __neg__(self):
+        return Transform((self,), operator.neg)
+
     def __call__(self, other: Any):
         """Compose this distribution's class with sampled parameters.
 
