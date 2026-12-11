@@ -40,12 +40,20 @@ class Distribution(ABC):
     def __abs__(self):
         return Transform((self,), operator.abs)
 
+    def __neg__(self):
+        """Negate samples from this distribution."""
+        return Transform((self,), operator.neg)
+
     def __add__(self, other: Self):
         """
         Add two distributions such that sampling is the sum of the samples.
         """
         dist = _dist_cast(other)
         return Transform((self, dist), operator.add)
+
+    def __radd__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.add)
 
     def __sub__(self, other: Self):
         """
@@ -54,6 +62,10 @@ class Distribution(ABC):
         dist = _dist_cast(other)
         return Transform((self, dist), operator.sub)
 
+    def __rsub__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.sub)
+
     def __mul__(self, other: Self):
         """
         Multiply two distributions such that sampling is the product of the samples.
@@ -61,12 +73,20 @@ class Distribution(ABC):
         dist = _dist_cast(other)
         return Transform((self, dist), operator.mul)
 
+    def __rmul__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.mul)
+
     def __truediv__(self, other: Self):
         """
         Divide two distributions such that sampling is the ratio of the samples.
         """
         dist = _dist_cast(other)
         return Transform((self, dist), operator.truediv)
+
+    def __rtruediv__(self, other: Self):
+        dist = _dist_cast(other)
+        return Transform((dist, self), operator.truediv)
 
     def __call__(self, other: Any):
         """Compose this distribution's class with sampled parameters.
