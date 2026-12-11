@@ -15,6 +15,7 @@ have defaults that either compute a result or raise `NotImplementedError`.
         - batch_sample
         - pdf
         - cdf
+        - sf
         - folded_cdf
         - quantile
         - mean

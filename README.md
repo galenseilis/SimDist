@@ -13,6 +13,7 @@ from simdist import dists
 service_time = dists.Exponential(rate=2.0, rng=np.random.default_rng(0))
 service_time.sample()          # one draw
 service_time.mean()            # 0.5
+service_time.sf(0.5)           # survival function P(X > x) = 1 - cdf(x)
 service_time.batch_sample(size=5)
 ```
 
