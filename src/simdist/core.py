@@ -104,6 +104,16 @@ class Distribution(ABC):
         _ = x
         raise NotImplementedError("Method `cdf` not implemented")
 
+    def sf(self, x: float) -> float:  # pylint: disable=C0103
+        """Survival function, ``P(X > x)``.
+
+        Defined as the complement of the cumulative distribution function.
+        Subclasses with a numerically better expression should override it.
+
+        https://en.wikipedia.org/wiki/Survival_function
+        """
+        return 1.0 - self.cdf(x)
+
     # INFO: https://en.wikipedia.org/wiki/Cumulative_distribution_function#Folded_cumulative_distribution
     def folded_cdf(self, x: float) -> float:
         p = self.cdf(x)
