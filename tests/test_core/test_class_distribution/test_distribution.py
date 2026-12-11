@@ -123,6 +123,14 @@ def test_arithmetic_operators_with_scalars():
     assert (a * 2).sample() == 12
     assert (a / 2).sample() == 3
 
+def test_reflected_and_unary_arithmetic_operators():
+    a = Constant(6)
+    assert (2 + a).sample() == 8
+    assert (10 - a).sample() == 4
+    assert (2 * a).sample() == 12
+    assert (12 / a).sample() == 2
+    assert (-a).sample() == -6
+
 
 def test_transform_applies_operator_to_samples():
     dist = Transform((Constant(2), Constant(3)), operator.mul)
